@@ -1,0 +1,48 @@
+﻿<Window x:Class="Practic_22.BookmarkDialog"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:local="clr-namespace:Practic_22"
+      mc:Ignorable="d" 
+      Title="Добавить в закладки" 
+      Height="250" 
+      Width="400"
+      WindowStartupLocation="CenterOwner"
+      ResizeMode="NoResize">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="URL:" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBlock Grid.Row="1" x:Name="UrlTextBlock" TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+        <TextBlock Grid.Row="2" Text="Название:" FontWeight="Bold" Margin="0,10,0,5"/>
+        <TextBox Grid.Row="3" x:Name="TitleTextBox" 
+                 Padding="5" 
+                 Margin="0,0,0,20"
+                 TextChanged="TitleTextBox_TextChanged"/>
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button x:Name="OkButton" 
+                    Content="Добавить" 
+                    Padding="15,5" 
+                    Margin="0,0,10,0"
+                    IsDefault="True"
+                    Click="OkButton_Click"
+                    IsEnabled="False"/>
+            <Button x:Name="CancelButton" 
+                    Content="Отмена" 
+                    Padding="15,5"
+                    IsCancel="True"/>
+        </StackPanel>
+
+    </Grid>
+</Window>

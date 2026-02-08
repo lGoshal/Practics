@@ -1,0 +1,475 @@
+﻿<Window x:Class="Practic_21.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Practic_21"
+        mc:Ignorable="d"
+        Title="Системная информация - Win32 API" 
+        Height="800" 
+        Width="1000" WindowStartupLocation="CenterScreen"
+        MinWidth="800" MinHeight="600">
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#2C3E50" CornerRadius="5" Padding="15">
+            <StackPanel>
+                <TextBlock Text="🖥️ СИСТЕМНАЯ ИНФОРМАЦИЯ - WIN32 API" 
+                           FontSize="24" 
+                           FontWeight="Bold" 
+                           Foreground="White"
+                           HorizontalAlignment="Center"/>
+                <TextBlock Text="Получение информации о системе через Windows API" 
+                           FontSize="14" 
+                           Foreground="LightGray"
+                           HorizontalAlignment="Center"
+                           Margin="0,5"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="0,10">
+
+            <TabItem Header="Основная информация">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <Border BorderBrush="#3498DB" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="ИНФОРМАЦИЯ О СИСТЕМЕ" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Имя компьютера:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtComputerName" Grid.Row="0" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Имя пользователя:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtUserName" Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Версия ОС:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtOSVersion" Grid.Row="2" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Архитектура:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtOSArchitecture" Grid.Row="3" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Количество процессоров:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtProcessorCount" Grid.Row="4" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="5" Grid.Column="0" Text="Размер страницы памяти:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtPageSize" Grid.Row="5" Grid.Column="1" Margin="5"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#E74C3C" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="СИСТЕМНЫЕ КАТАЛОГИ" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Каталог Windows:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtWindowsDir" Grid.Row="0" Grid.Column="1" Margin="5" TextWrapping="Wrap"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Системный каталог:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtSystemDir" Grid.Row="1" Grid.Column="1" Margin="5" TextWrapping="Wrap"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Каталог временных файлов:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtTempPath" Grid.Row="2" Grid.Column="1" Margin="5" TextWrapping="Wrap"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Текущая директория:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtCurrentDir" Grid.Row="3" Grid.Column="1" Margin="5" TextWrapping="Wrap"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#27AE60" BorderThickness="2" CornerRadius="5">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="СИСТЕМНОЕ ВРЕМЯ" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Локальное время:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtLocalTime" Grid.Row="0" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Системное время (UTC):" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtSystemTime" Grid.Row="1" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Время работы системы:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtTickCount" Grid.Row="2" Grid.Column="1" Margin="5"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Часовой пояс:" Margin="5" FontWeight="Bold"/>
+                                    <TextBlock x:Name="txtTimeZone" Grid.Row="3" Grid.Column="1" Margin="5"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Метрики и параметры">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <Border BorderBrush="#9B59B6" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="СИСТЕМНЫЕ МЕТРИКИ" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,20,10" Width="300">
+                                        <TextBlock Text="Разрешение экрана:" FontWeight="Bold"/>
+                                        <TextBlock x:Name="txtScreenResolution"/>
+
+                                        <TextBlock Text="Размер границы окна:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtBorderSize"/>
+
+                                        <TextBlock Text="Высота заголовка окна:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtCaptionHeight"/>
+
+                                        <TextBlock Text="Кнопки мыши:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtMouseButtons"/>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,20,10" Width="300">
+                                        <TextBlock Text="Колесо мыши:" FontWeight="Bold"/>
+                                        <TextBlock x:Name="txtMouseWheel"/>
+
+                                        <TextBlock Text="Кнопки мыши поменяны:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtMouseSwap"/>
+
+                                        <TextBlock Text="Высота меню:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtMenuHeight"/>
+
+                                        <TextBlock Text="Минимальная ширина окна:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtMinWindowWidth"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#E67E22" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="СИСТЕМНЫЕ ПАРАМЕТРЫ" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,20,10" Width="300">
+                                        <TextBlock Text="Звуковые сигналы:" FontWeight="Bold"/>
+                                        <TextBlock x:Name="txtBeepEnabled"/>
+
+                                        <TextBlock Text="Блокировка курсора:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtClipCursor"/>
+
+                                        <TextBlock Text="Полное перетаскивание окон:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtDragFullWindows"/>
+                                    </StackPanel>
+
+                                    <StackPanel Margin="0,0,20,10" Width="300">
+                                        <TextBlock Text="Фильтрация ввода:" FontWeight="Bold"/>
+                                        <TextBlock x:Name="txtFilterKeys"/>
+
+                                        <TextBlock Text="Сглаживание шрифтов:" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtFontSmoothing"/>
+
+                                        <TextBlock Text="Двойной щелчок (мс):" FontWeight="Bold" Margin="0,10,0,0"/>
+                                        <TextBlock x:Name="txtDoubleClickTime"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#1ABC9C" BorderThickness="2" CornerRadius="5">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="СИСТЕМНЫЕ ЦВЕТА" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!-- Цвет активного заголовка -->
+                                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Активный заголовок:" Margin="5" FontWeight="Bold"/>
+                                    <Border x:Name="colorActiveCaption" Grid.Row="0" Grid.Column="1" 
+                                            Height="20" Margin="5" BorderBrush="Black" BorderThickness="1"/>
+                                    <TextBlock x:Name="txtActiveCaptionColor" Grid.Row="0" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                                    <Button x:Name="btnChangeActiveCaption" Grid.Row="0" Grid.Column="3" 
+                                            Content="Изменить" Margin="5" Padding="10,2"
+                                            Click="btnChangeActiveCaption_Click"/>
+
+                                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Фон рабочего стола:" Margin="5" FontWeight="Bold"/>
+                                    <Border x:Name="colorDesktop" Grid.Row="1" Grid.Column="1" 
+                                            Height="20" Margin="5" BorderBrush="Black" BorderThickness="1"/>
+                                    <TextBlock x:Name="txtDesktopColor" Grid.Row="1" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                                    <Button x:Name="btnChangeDesktop" Grid.Row="1" Grid.Column="3" 
+                                            Content="Изменить" Margin="5" Padding="10,2"
+                                            Click="btnChangeDesktop_Click"/>
+
+                                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Текст окна:" Margin="5" FontWeight="Bold"/>
+                                    <Border x:Name="colorWindowText" Grid.Row="2" Grid.Column="1" 
+                                            Height="20" Margin="5" BorderBrush="Black" BorderThickness="1"/>
+                                    <TextBlock x:Name="txtWindowTextColor" Grid.Row="2" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                                    <Button x:Name="btnChangeWindowText" Grid.Row="2" Grid.Column="3" 
+                                            Content="Изменить" Margin="5" Padding="10,2"
+                                            Click="btnChangeWindowText_Click"/>
+
+                                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Выделенный текст:" Margin="5" FontWeight="Bold"/>
+                                    <Border x:Name="colorHighlight" Grid.Row="3" Grid.Column="1" 
+                                            Height="20" Margin="5" BorderBrush="Black" BorderThickness="1"/>
+                                    <TextBlock x:Name="txtHighlightColor" Grid.Row="3" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                                    <Button x:Name="btnChangeHighlight" Grid.Row="3" Grid.Column="3" 
+                                            Content="Изменить" Margin="5" Padding="10,2"
+                                            Click="btnChangeHighlight_Click"/>
+
+                                    <TextBlock Grid.Row="4" Grid.Column="0" Text="Фон кнопки:" Margin="5" FontWeight="Bold"/>
+                                    <Border x:Name="colorBtnFace" Grid.Row="4" Grid.Column="1" 
+                                            Height="20" Margin="5" BorderBrush="Black" BorderThickness="1"/>
+                                    <TextBlock x:Name="txtBtnFaceColor" Grid.Row="4" Grid.Column="2" Margin="5" VerticalAlignment="Center"/>
+                                    <Button x:Name="btnChangeBtnFace" Grid.Row="4" Grid.Column="3" 
+                                            Content="Изменить" Margin="5" Padding="10,2"
+                                            Click="btnChangeBtnFace_Click"/>
+
+                                </Grid>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                    <Button x:Name="btnResetColors" 
+                                            Content="Сбросить все цвета" 
+                                            Padding="15,5" 
+                                            Margin="0,0,10,0"
+                                            Click="btnResetColors_Click"/>
+                                    <Button x:Name="btnSaveColors" 
+                                            Content="Сохранить цвета" 
+                                            Padding="15,5"
+                                            Click="btnSaveColors_Click"/>
+                                </StackPanel>
+
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Дополнительные API">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+
+                        <Border BorderBrush="#34495E" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="GETLASTERROR" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Последний код ошибки Windows API:" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtLastError" Margin="0,5,0,10"/>
+
+                                <Button x:Name="btnGetLastError" 
+                                        Content="Получить последнюю ошибку" 
+                                        Padding="10,5"
+                                        Click="btnGetLastError_Click"
+                                        Width="200"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#7F8C8D" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="GETTICKCOUNT" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Время работы системы в миллисекундах:" FontWeight="Bold"/>
+                                <TextBlock x:Name="txtTickCountDetail" Margin="0,5,0,10"/>
+
+                                <Button x:Name="btnUpdateTickCount" 
+                                        Content="Обновить время" 
+                                        Padding="10,5"
+                                        Click="btnUpdateTickCount_Click"
+                                        Width="200"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#BDC3C7" BorderThickness="2" CornerRadius="5" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="GETASYNCKEYSTATE" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <TextBlock Text="Состояние клавиш в реальном времени:" FontWeight="Bold"/>
+                                <StackPanel Margin="0,5,0,10">
+                                    <CheckBox x:Name="chkSpace" Content="Пробел (Space)" IsEnabled="False"/>
+                                    <CheckBox x:Name="chkCtrl" Content="Ctrl" IsEnabled="False"/>
+                                    <CheckBox x:Name="chkAlt" Content="Alt" IsEnabled="False"/>
+                                    <CheckBox x:Name="chkShift" Content="Shift" IsEnabled="False"/>
+                                    <CheckBox x:Name="chkEnter" Content="Enter" IsEnabled="False"/>
+                                </StackPanel>
+
+                                <Button x:Name="btnStartKeyMonitor" 
+                                        Content="Запустить мониторинг клавиш" 
+                                        Padding="10,5"
+                                        Click="btnStartKeyMonitor_Click"
+                                        Width="200"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border BorderBrush="#95A5A6" BorderThickness="2" CornerRadius="5">
+                            <StackPanel Margin="10">
+                                <TextBlock Text="MESSAGEBEEP И SHOWCURSOR" 
+                                           FontSize="18" 
+                                           FontWeight="Bold" 
+                                           Foreground="#2C3E50"
+                                           Margin="0,0,0,10"/>
+
+                                <WrapPanel>
+                                    <StackPanel Margin="0,0,20,10">
+                                        <TextBlock Text="Звуковые сигналы:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnBeepOk" 
+                                                    Content="OK" 
+                                                    Padding="10,5" 
+                                                    Margin="0,0,5,0"
+                                                    Click="btnBeepOk_Click"/>
+                                            <Button x:Name="btnBeepError" 
+                                                    Content="Ошибка" 
+                                                    Padding="10,5"
+                                                    Click="btnBeepError_Click"/>
+                                            <Button x:Name="btnBeepQuestion" 
+                                                    Content="Вопрос" 
+                                                    Padding="10,5" 
+                                                    Margin="5,0,0,0"
+                                                    Click="btnBeepQuestion_Click"/>
+                                        </StackPanel>
+                                    </StackPanel>
+
+                                    <StackPanel>
+                                        <TextBlock Text="Курсор мыши:" FontWeight="Bold" Margin="0,0,0,5"/>
+                                        <StackPanel Orientation="Horizontal">
+                                            <Button x:Name="btnShowCursor" 
+                                                    Content="Показать" 
+                                                    Padding="10,5" 
+                                                    Margin="0,0,5,0"
+                                                    Click="btnShowCursor_Click"/>
+                                            <Button x:Name="btnHideCursor" 
+                                                    Content="Скрыть" 
+                                                    Padding="10,5"
+                                                    Click="btnHideCursor_Click"/>
+                                        </StackPanel>
+                                        <TextBlock x:Name="txtCursorCount" Margin="0,5,0,0"/>
+                                    </StackPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Border>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+        </TabControl>
+
+        <Border Grid.Row="2" Background="#ECF0F1" CornerRadius="5" Padding="10" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button x:Name="btnRefresh" 
+                        Content="🔄 Обновить информацию" 
+                        Padding="20,10" 
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#3498DB" 
+                        Foreground="White"
+                        Click="btnRefresh_Click"/>
+
+                <Button x:Name="btnSaveToFile" 
+                        Content="💾 Сохранить в файл" 
+                        Padding="20,10" 
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#2ECC71" 
+                        Foreground="White"
+                        Margin="20,0,0,0"
+                        Click="btnSaveToFile_Click"/>
+
+                <Button x:Name="btnExit" 
+                        Content="🚪 Выход" 
+                        Padding="20,10" 
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Background="#E74C3C" 
+                        Foreground="White"
+                        Margin="20,0,0,0"
+                        Click="btnExit_Click"/>
+            </StackPanel>
+        </Border>
+
+    </Grid>
+</Window>

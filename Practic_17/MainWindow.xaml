@@ -1,0 +1,236 @@
+﻿<Window x:Class="Practic_17.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Practic_17"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <TextBox x:Name="DisplayTextBox" 
+                 Grid.Row="0" 
+                 Grid.Column="0" 
+                 Grid.ColumnSpan="4"
+                 FontSize="32"
+                 Margin="10"
+                 Padding="15,10"
+                 IsReadOnly="True"
+                 TextAlignment="Right"
+                 VerticalAlignment="Center"
+                 VerticalContentAlignment="Center"
+                 BorderBrush="Gray"
+                 BorderThickness="2"
+                 Background="White"
+                 Foreground="Black"
+                 Text="0"
+                 TextWrapping="Wrap"/>
+
+        <Button x:Name="ButtonClear" 
+                Content="C" 
+                Grid.Row="1" Grid.Column="0" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightCoral"
+                Click="ClearButton_Click"/>
+
+        <Button x:Name="ButtonNegate" 
+                Content="+/-" 
+                Grid.Row="1" Grid.Column="1" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NegateButton_Click"/>
+
+        <Button x:Name="ButtonPercent" 
+                Content="%" 
+                Grid.Row="1" Grid.Column="2" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="PercentButton_Click"/>
+
+        <Button x:Name="ButtonDivide" 
+                Content="÷" 
+                Grid.Row="1" Grid.Column="3" 
+                Margin="5" 
+                FontSize="24"
+                Background="Orange"
+                Foreground="White"
+                Click="OperationButton_Click"/>
+
+        <Button x:Name="Button7" 
+                Content="7" 
+                Grid.Row="2" Grid.Column="0" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button8" 
+                Content="8" 
+                Grid.Row="2" Grid.Column="1" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button9" 
+                Content="9" 
+                Grid.Row="2" Grid.Column="2" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="ButtonMultiply" 
+                Content="×" 
+                Grid.Row="2" Grid.Column="3" 
+                Margin="5" 
+                FontSize="24"
+                Background="Orange"
+                Foreground="White"
+                Click="OperationButton_Click"/>
+
+        <Button x:Name="Button4" 
+                Content="4" 
+                Grid.Row="3" Grid.Column="0" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button5" 
+                Content="5" 
+                Grid.Row="3" Grid.Column="1" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button6" 
+                Content="6" 
+                Grid.Row="3" Grid.Column="2" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="ButtonSubtract" 
+                Content="-" 
+                Grid.Row="3" Grid.Column="3" 
+                Margin="5" 
+                FontSize="24"
+                Background="Orange"
+                Foreground="White"
+                Click="OperationButton_Click"/>
+
+        <Button x:Name="Button1" 
+                Content="1" 
+                Grid.Row="4" Grid.Column="0" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button2" 
+                Content="2" 
+                Grid.Row="4" Grid.Column="1" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="Button3" 
+                Content="3" 
+                Grid.Row="4" Grid.Column="2" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="ButtonAdd" 
+                Content="+" 
+                Grid.Row="4" Grid.Column="3" 
+                Margin="5" 
+                FontSize="24"
+                Background="Orange"
+                Foreground="White"
+                Click="OperationButton_Click"/>
+
+        <Button x:Name="Button0" 
+                Content="0" 
+                Grid.Row="5" Grid.Column="0" 
+                Grid.ColumnSpan="2"
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="NumberButton_Click"/>
+
+        <Button x:Name="ButtonDecimal" 
+                Content="." 
+                Grid.Row="5" Grid.Column="2" 
+                Margin="5" 
+                FontSize="24"
+                Background="LightGray"
+                Click="DecimalButton_Click"/>
+
+        <Button x:Name="ButtonEquals" 
+                Content="=" 
+                Grid.Row="5" Grid.Column="3" 
+                Margin="5" 
+                FontSize="24"
+                Background="Orange"
+                Foreground="White"
+                Click="EqualsButton_Click"/>
+
+        <Button x:Name="ButtonPower" 
+                Content="x^y" 
+                Grid.Row="6" Grid.Column="0" 
+                Margin="5" 
+                FontSize="20"
+                Background="LightBlue"
+                Click="PowerButton_Click"/>
+
+        <Button x:Name="ButtonSqrt" 
+                Content="√x" 
+                Grid.Row="6" Grid.Column="1" 
+                Margin="5" 
+                FontSize="20"
+                Background="LightBlue"
+                Click="SqrtButton_Click"/>
+
+        <Button x:Name="ButtonSquare" 
+                Content="x²" 
+                Grid.Row="6" Grid.Column="2" 
+                Margin="5" 
+                FontSize="20"
+                Background="LightBlue"
+                Click="SquareButton_Click"/>
+
+        <Button x:Name="ButtonBackspace" 
+                Content="⌫" 
+                Grid.Row="6" Grid.Column="3" 
+                Margin="5" 
+                FontSize="20"
+                Background="LightCoral"
+                Click="BackspaceButton_Click"/>
+
+    </Grid>
+</Window>
